@@ -106,7 +106,7 @@ h2{font-size:1.55rem;margin-bottom:6px}
 .transcript-head h3{font-size:1.05rem}
 .clear-btn{background:none;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:7px 16px;font-weight:800}
 .log{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto}
-.log li{border-left:5px solid var(--teal);background:var(--light);border-radius:0 12px 12px 0;padding:10px 14px}
+.log li{border-left:5px solid var(--teal);background:var(--light);border-radius:0 12px 12px 0;padding:10px 14px;cursor:pointer}
 .log li.staff{border-left-color:var(--amber)}
 .log li.emergency{border-left-color:var(--red)}
 .log .meta{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
@@ -199,7 +199,7 @@ footer strong{color:#fff}
   <section aria-label="Transcript">
     <div class="transcript">
       <div class="transcript-head">
-        <h3>Conversation record (saved on this phone)</h3>
+        <h3>Conversation record (saved on this phone) — tap a line to hear it again</h3>
         <button class="clear-btn" id="clearBtn" type="button">Clear</button>
       </div>
       <ul class="log" id="log"></ul>
@@ -335,6 +335,15 @@ function renderLog(){
     main.className = "l-main" + (lang === "ur" ? " urdu" : "");
     main.textContent = item[lang] || item.roman || item.en || "";
     li.appendChild(meta); li.appendChild(main);
+    li.title = "Tap to hear again";
+    li.setAttribute("role", "button");
+    li.addEventListener("click", function(){
+      var phrase = {en:item.en, roman:item.roman, ur:item.ur, emergency:item.emergency};
+      lastShown = {phrase: phrase, who: item.who};
+      paintCaption(phrase, item.who);
+      speak(phrase);
+      document.getElementById("caption").scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
     logEl.appendChild(li);
   });
   logEl.scrollTop = logEl.scrollHeight;
