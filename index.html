@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignCounter Hospital — Deaf patient signs, hospital counter understands</title>
-<meta name="description" content="Hospital counter communication for Deaf patients: tap a need, staff read large captions in English, Roman Urdu and Urdu, and reply with one tap.">
+<meta name="description" content="Hospital counter communication for Deaf patients: choose your language - English, Roman Urdu or Urdu - tap a need, staff read a large caption and reply with one tap.">
 <style>
 :root{
   --navy:#052436; --navy2:#083a52; --teal:#12c2a0; --teald:#0a8f78;
@@ -64,6 +64,18 @@ h2{font-size:1.55rem;margin-bottom:6px}
 .caption .roman{font-size:calc(1.15rem * var(--caption-scale));color:var(--teald);font-weight:700;margin-top:8px}
 .caption .ur{font-size:calc(1.35rem * var(--caption-scale));color:var(--ink);margin-top:2px;text-align:right}
 .caption .placeholder{color:var(--grey);font-weight:600;font-size:1.1rem}
+.caption .main{font-size:calc(1.9rem * var(--caption-scale));font-weight:800;line-height:1.35}
+.caption .main.urdu{text-align:right;line-height:2.1}
+.langbar{background:#fff;border:2px solid #d7e8e2;border-radius:var(--radius);padding:14px;margin-bottom:14px}
+.langbar .lang-label{font-weight:800;margin-bottom:10px}
+.lang-row{display:flex;gap:8px;flex-wrap:wrap}
+.lang-btn{flex:1;min-width:96px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:12px 8px;font-weight:800;font-size:1rem}
+.lang-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.voice-note{color:var(--grey);font-size:.85rem;margin-top:9px;font-weight:600}
+.phrase .p-main{font-weight:800;font-size:1.05rem;line-height:1.45}
+.phrase .p-main.urdu{font-size:1.15rem}
+.log .l-main{font-weight:700;font-size:1.02rem}
+.log .l-main.urdu{text-align:right}
 
 /* ---------- Tabs + phrases ---------- */
 .tabs{display:flex;gap:8px;margin:18px 0 14px}
@@ -115,7 +127,7 @@ h2{font-size:1.55rem;margin-bottom:6px}
 .badge{display:inline-block;background:#fff3d6;color:#8a5a00;font-weight:800;font-size:.78rem;padding:4px 12px;border-radius:999px;margin-bottom:10px}
 footer{background:var(--navy);color:var(--mist);padding:24px 20px;text-align:center;font-size:.92rem}
 footer strong{color:#fff}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.caption .en{font-size:calc(1.55rem * var(--caption-scale))}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.caption .main{font-size:calc(1.55rem * var(--caption-scale))}}
 </style>
 </head>
 <body>
@@ -126,14 +138,14 @@ footer strong{color:#fff}
     <h1>SignCounter <span class="accent">Hospital</span></h1>
     <div class="job">Deaf patient signs, hospital counter understands.</div>
     <div class="job-urdu urdu">بہرا مریض اشارہ کرے، ہسپتال کاؤنٹر سمجھ جائے۔</div>
-    <p class="sub">Reception, OPD aur pharmacy counter par behre mareez aur staff ke darmiyan baat — baray captions English, Roman Urdu aur Urdu mein, ek tap par staff ka jawab, aur poori guftagu screen par mehfooz.</p>
+    <p class="sub">Reception, OPD aur pharmacy counter par behre mareez aur staff ke darmiyan baat — apni zuban chuno (English, Roman Urdu ya Urdu), ek waqt mein sirf wahi zuban baray captions mein dikhegi, ek tap par staff ka jawab, aur poori guftagu screen par mehfooz.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#demo">Try demo — no signup</a>
       <a class="btn btn-ghost" href="#honest">Sach kya hai, pehle parho</a>
     </div>
     <p class="hero-note"><strong>Honest label:</strong> ye page hospital <strong>phrase demo</strong> hai — tap karne se jumla banta hai, ye sign recognition nahi hai. Asli live sign recognition hamari submitted SignCounter app mein hai, link neeche diya hai.</p>
     <div class="stats">
-      <div class="stat"><b>3</b><span>Zubanein</span></div>
+      <div class="stat"><b>1</b><span>Zuban ek waqt mein</span></div>
       <div class="stat"><b>22</b><span>Hospital jumlay</span></div>
       <div class="stat"><b>0</b><span>Signup / camera</span></div>
       <div class="stat"><b>1 tap</b><span>Staff jawab</span></div>
@@ -144,7 +156,17 @@ footer strong{color:#fff}
 <main>
   <section id="demo" aria-label="Counter demo">
     <h2>Counter screen — demo</h2>
-    <p class="lede">Mareez apni zaroorat tap kare, jumla baray alfaaz mein screen par aaye aur awaaz mein bhi bole (agar phone par voice on ho). Phir staff apna jawab tap kare. Camera ya code ki zaroorat nahi.</p>
+    <p class="lede">Pehle apni zuban chuno, phir mareez apni zaroorat tap kare — jumla sirf usi zuban mein baray alfaaz mein screen par aayega aur awaaz mein bhi bolega (agar phone par voice on ho). Phir staff apna jawab tap kare. Camera ya code ki zaroorat nahi.</p>
+
+    <div class="langbar" role="group" aria-label="Language / Zuban chuno">
+      <div class="lang-label">Apni zuban chuno · Choose language</div>
+      <div class="lang-row">
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+        <button class="lang-btn" type="button" data-lang="roman" aria-pressed="true">Roman Urdu</button>
+        <button class="lang-btn" type="button" data-lang="ur" aria-pressed="false"><span class="urdu">اردو</span></button>
+      </div>
+      <p class="voice-note" id="voiceNote">Roman Urdu chuna hai to awaaz English jumla bolegi, taake saaf samajh aaye.</p>
+    </div>
 
     <div class="counter">
       <div class="counter-head">
@@ -156,10 +178,8 @@ footer strong{color:#fff}
       </div>
       <div class="caption" id="caption" aria-live="polite">
         <span class="who" id="capWho">Ready</span>
-        <div class="placeholder" id="capPlaceholder">Neeche se ek jumla tap karo — yahan bara caption aayega.<br><span class="urdu">نیچے سے ایک جملہ منتخب کریں۔</span></div>
-        <div class="en" id="capEn" hidden></div>
-        <div class="roman" id="capRoman" hidden></div>
-        <div class="ur urdu" id="capUr" hidden></div>
+        <div class="placeholder" id="capPlaceholder">Neeche se ek jumla tap karo — yahan bara caption aayega.</div>
+        <div class="main" id="capMain" hidden></div>
       </div>
     </div>
 
@@ -196,7 +216,7 @@ footer strong{color:#fff}
         <h3>Hospital phrase demo</h3>
         <ul>
           <li>Tap-based jumlay: mareez ki 12 zarooratein, staff ke 10 jawab.</li>
-          <li>Har jumla English + Roman Urdu + Urdu script mein.</li>
+          <li>Apni zuban chuno: English, Roman Urdu ya Urdu — ek waqt mein sirf ek zuban dikhti hai.</li>
           <li>Ye <strong>sign recognition nahi hai</strong> — camera yahan istemal nahi hota.</li>
           <li>Record sirf is phone ke browser mein save hota hai, koi server nahi.</li>
         </ul>
@@ -265,6 +285,20 @@ var STAFF = [
 var LOG_KEY = "signcounter-hospital-transcript-v1";
 var SIZE_KEY = "signcounter-hospital-textsize-v1";
 var VOICE_KEY = "signcounter-hospital-voice-v1";
+var LANG_KEY = "signcounter-hospital-lang-v1";
+var lang = "roman";
+try { var savedLang = localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "roman" || savedLang === "ur") lang = savedLang; } catch(e) {}
+var PLACEHOLDER = {
+  en: "Tap a phrase below — the large caption will appear here.",
+  roman: "Neeche se ek jumla tap karo — yahan bara caption aayega.",
+  ur: "نیچے سے ایک جملہ منتخب کریں — یہاں بڑا جملہ آئے گا۔"
+};
+var VOICE_NOTE = {
+  en: "Voice speaks the English sentence.",
+  roman: "Roman Urdu chuna hai to awaaz English jumla bolegi, taake saaf samajh aaye.",
+  ur: "آواز اردو جملہ بولے گی، اگر فون میں اردو آواز موجود ہو۔"
+};
+var lastShown = null;
 var mode = "patient";
 var voiceOn = true;
 try { voiceOn = localStorage.getItem(VOICE_KEY) !== "off"; } catch(e) {}
@@ -273,9 +307,7 @@ try { sizeIdx = Math.min(2, Math.max(0, parseInt(localStorage.getItem(SIZE_KEY) 
 
 var grid = document.getElementById("phraseGrid");
 var capWho = document.getElementById("capWho");
-var capEn = document.getElementById("capEn");
-var capRoman = document.getElementById("capRoman");
-var capUr = document.getElementById("capUr");
+var capMain = document.getElementById("capMain");
 var capPlaceholder = document.getElementById("capPlaceholder");
 var logEl = document.getElementById("log");
 var logEmpty = document.getElementById("logEmpty");
@@ -299,32 +331,38 @@ function renderLog(){
     if (item.emergency) li.className = "emergency";
     var meta = document.createElement("div"); meta.className = "meta";
     meta.textContent = (item.who === "staff" ? "Staff" : "Patient") + " · " + item.time;
-    var en = document.createElement("div"); en.className = "l-en"; en.textContent = item.en;
-    var roman = document.createElement("div"); roman.className = "l-roman"; roman.textContent = item.roman;
-    var ur = document.createElement("div"); ur.className = "urdu"; ur.textContent = item.ur;
-    li.appendChild(meta); li.appendChild(en); li.appendChild(roman); li.appendChild(ur);
+    var main = document.createElement("div");
+    main.className = "l-main" + (lang === "ur" ? " urdu" : "");
+    main.textContent = item[lang] || item.roman || item.en || "";
+    li.appendChild(meta); li.appendChild(main);
     logEl.appendChild(li);
   });
   logEl.scrollTop = logEl.scrollHeight;
 }
-function speak(text){
+function speak(phrase){
   if (!voiceOn || !("speechSynthesis" in window)) return;
   try {
     window.speechSynthesis.cancel();
+    var text, code;
+    if (lang === "ur") { text = phrase.ur; code = "ur-PK"; }
+    else { text = phrase.en; code = "en-US"; } // English, and Roman Urdu speaks English for clarity
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = 0.95;
+    u.lang = code; u.rate = 0.95;
     window.speechSynthesis.speak(u);
   } catch(e) {}
 }
-function showPhrase(phrase, who){
+function paintCaption(phrase, who){
   capPlaceholder.hidden = true;
-  capEn.hidden = false; capRoman.hidden = false; capUr.hidden = false;
-  capEn.textContent = phrase.en;
-  capRoman.textContent = phrase.roman;
-  capUr.textContent = phrase.ur;
+  capMain.hidden = false;
+  capMain.textContent = phrase[lang] || phrase.roman;
+  capMain.className = "main" + (lang === "ur" ? " urdu" : "");
   capWho.textContent = phrase.emergency ? "Emergency — Patient" : (who === "staff" ? "Staff" : "Patient");
   capWho.className = "who" + (phrase.emergency ? " emergency" : (who === "staff" ? " staff" : ""));
-  speak(phrase.en);
+}
+function showPhrase(phrase, who){
+  lastShown = {phrase: phrase, who: who};
+  paintCaption(phrase, who);
+  speak(phrase);
   var arr = loadLog();
   var now = new Date();
   var time = now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
@@ -340,12 +378,12 @@ function renderGrid(){
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "phrase" + (phrase.emergency ? " emergency" : "");
-    btn.setAttribute("aria-label", phrase.en);
+    btn.setAttribute("aria-label", phrase[lang]);
     var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = phrase.tag;
-    var en = document.createElement("span"); en.className = "p-en"; en.textContent = phrase.en;
-    var roman = document.createElement("span"); roman.className = "p-roman"; roman.textContent = phrase.roman;
-    var ur = document.createElement("span"); ur.className = "p-ur urdu"; ur.textContent = phrase.ur;
-    btn.appendChild(tag); btn.appendChild(en); btn.appendChild(roman); btn.appendChild(ur);
+    var main = document.createElement("span");
+    main.className = "p-main" + (lang === "ur" ? " urdu" : "");
+    main.textContent = phrase[lang];
+    btn.appendChild(tag); btn.appendChild(main);
     btn.addEventListener("click", function(){ showPhrase(phrase, mode); });
     grid.appendChild(btn);
   });
@@ -399,10 +437,27 @@ document.getElementById("clearBtn").addEventListener("click", function(){
   }
 });
 
+function applyLang(){
+  var btns = document.querySelectorAll(".lang-btn");
+  btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+  document.getElementById("voiceNote").textContent = VOICE_NOTE[lang];
+  capPlaceholder.textContent = PLACEHOLDER[lang];
+  capPlaceholder.className = "placeholder" + (lang === "ur" ? " urdu" : "");
+  if (lastShown) paintCaption(lastShown.phrase, lastShown.who);
+  renderGrid();
+  renderLog();
+}
+document.querySelectorAll(".lang-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    lang = b.getAttribute("data-lang");
+    try { localStorage.setItem(LANG_KEY, lang); } catch(e) {}
+    applyLang();
+  });
+});
+
 applyVoice();
 applySize();
-renderGrid();
-renderLog();
+applyLang();
 </script>
 </body>
 </html>
