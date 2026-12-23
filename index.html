@@ -138,17 +138,17 @@ footer strong{color:#fff}
     <h1>SignCounter <span class="accent">Hospital</span></h1>
     <div class="job">Deaf patient signs, hospital counter understands.</div>
     <div class="job-urdu urdu">بہرا مریض اشارہ کرے، ہسپتال کاؤنٹر سمجھ جائے۔</div>
-    <p class="sub">Reception, OPD aur pharmacy counter par behre mareez aur staff ke darmiyan baat — apni zuban chuno (English, Roman Urdu ya Urdu), ek waqt mein sirf wahi zuban baray captions mein dikhegi, ek tap par staff ka jawab, aur poori guftagu screen par mehfooz.</p>
+    <p class="sub">Clear communication between a Deaf patient and staff at reception, OPD and pharmacy counters. Choose English, Roman Urdu or Urdu — only one language appears at a time in large captions, with one-tap staff replies and the full conversation saved on screen.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#demo">Try demo — no signup</a>
-      <a class="btn btn-ghost" href="#honest">Sach kya hai, pehle parho</a>
+      <a class="btn btn-ghost" href="#honest">Read the honest limits</a>
     </div>
-    <p class="hero-note"><strong>Honest label:</strong> ye page hospital <strong>phrase demo</strong> hai — tap karne se jumla banta hai, ye sign recognition nahi hai. Asli live sign recognition hamari submitted SignCounter app mein hai, link neeche diya hai.</p>
+    <p class="hero-note"><strong>Honest label:</strong> this page is a hospital <strong>phrase demo</strong>. Tapping creates a sentence; it is not sign recognition. Our submitted SignCounter app contains the live sign recognition, linked below.</p>
     <div class="stats">
-      <div class="stat"><b>1</b><span>Zuban ek waqt mein</span></div>
-      <div class="stat"><b>22</b><span>Hospital jumlay</span></div>
+      <div class="stat"><b>1</b><span>Language at a time</span></div>
+      <div class="stat"><b>22</b><span>Hospital phrases</span></div>
       <div class="stat"><b>0</b><span>Signup / camera</span></div>
-      <div class="stat"><b>1 tap</b><span>Staff jawab</span></div>
+      <div class="stat"><b>1 tap</b><span>Staff replies</span></div>
     </div>
   </div>
 </header>
@@ -156,16 +156,16 @@ footer strong{color:#fff}
 <main>
   <section id="demo" aria-label="Counter demo">
     <h2>Counter screen — demo</h2>
-    <p class="lede">Pehle apni zuban chuno, phir mareez apni zaroorat tap kare — jumla sirf usi zuban mein baray alfaaz mein screen par aayega aur awaaz mein bhi bolega (agar phone par voice on ho). Phir staff apna jawab tap kare. Camera ya code ki zaroorat nahi.</p>
+    <p class="lede">Choose a language, then tap the patient's need. The sentence appears in large text in that language only and is spoken aloud when voice is on. Staff then tap a reply. No camera or access code is needed.</p>
 
-    <div class="langbar" role="group" aria-label="Language / Zuban chuno">
-      <div class="lang-label">Apni zuban chuno · Choose language</div>
+    <div class="langbar" role="group" aria-label="Choose language">
+      <div class="lang-label">Choose language</div>
       <div class="lang-row">
         <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">English</button>
         <button class="lang-btn" type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
         <button class="lang-btn" type="button" data-lang="ur" aria-pressed="false"><span class="urdu">اردو</span></button>
       </div>
-      <p class="voice-note" id="voiceNote">Roman Urdu chuna hai to awaaz English jumla bolegi, taake saaf samajh aaye.</p>
+      <p class="voice-note" id="voiceNote">Voice speaks the English sentence.</p>
     </div>
 
     <div class="counter">
@@ -178,70 +178,70 @@ footer strong{color:#fff}
       </div>
       <div class="caption" id="caption" aria-live="polite">
         <span class="who" id="capWho">Ready</span>
-        <div class="placeholder" id="capPlaceholder">Neeche se ek jumla tap karo — yahan bara caption aayega.</div>
+        <div class="placeholder" id="capPlaceholder">Tap a phrase below — the large caption will appear here.</div>
         <div class="main" id="capMain" hidden></div>
       </div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Who is speaking">
-      <button class="tab" id="tabPatient" role="tab" aria-selected="true" type="button">Patient<small>Mareez ki zaroorat</small></button>
-      <button class="tab" id="tabStaff" role="tab" aria-selected="false" type="button">Staff<small>Counter ka jawab</small></button>
+      <button class="tab" id="tabPatient" role="tab" aria-selected="true" type="button">Patient<small>Patient needs</small></button>
+      <button class="tab" id="tabStaff" role="tab" aria-selected="false" type="button">Staff<small>Staff replies</small></button>
     </div>
 
     <div class="grid" id="phraseGrid"></div>
 
     <div class="token-row" id="tokenRow" hidden>
-      <input id="tokenInput" inputmode="numeric" autocomplete="off" placeholder="Token number likho, masalan 42" aria-label="Token number">
-      <button id="tokenBtn" type="button">Token screen par dikhao</button>
+      <input id="tokenInput" inputmode="numeric" autocomplete="off" placeholder="Enter token number, for example 42" aria-label="Token number">
+      <button id="tokenBtn" type="button">Show token on screen</button>
     </div>
   </section>
 
   <section aria-label="Transcript">
     <div class="transcript">
       <div class="transcript-head">
-        <h3>Guftagu ka record (is phone par save)</h3>
+        <h3>Conversation record (saved on this phone)</h3>
         <button class="clear-btn" id="clearBtn" type="button">Clear</button>
       </div>
       <ul class="log" id="log"></ul>
-      <p class="log-empty" id="logEmpty">Abhi koi jumla nahi. Upar se tap karo, yahan record banta jayega — page refresh karne par bhi rahega.</p>
+      <p class="log-empty" id="logEmpty">No phrases yet. Tap one above and the record will appear here, even after refreshing the page.</p>
     </div>
   </section>
 
   <section id="honest" aria-label="Honest labels">
-    <h2>Sach, saaf alfaaz mein</h2>
-    <p class="lede">Judge ho ya mareez, jo hai wahi likha hai. Kuch chhupaya nahi.</p>
+    <h2>Honest labels, in plain words</h2>
+    <p class="lede">For judges and patients alike: what is here is stated clearly. Nothing is hidden.</p>
     <div class="cards">
       <div class="card">
-        <span class="badge">Is page par kya hai</span>
+        <span class="badge">What this page is</span>
         <h3>Hospital phrase demo</h3>
         <ul>
-          <li>Tap-based jumlay: mareez ki 12 zarooratein, staff ke 10 jawab.</li>
-          <li>Apni zuban chuno: English, Roman Urdu ya Urdu — ek waqt mein sirf ek zuban dikhti hai.</li>
-          <li>Ye <strong>sign recognition nahi hai</strong> — camera yahan istemal nahi hota.</li>
-          <li>Record sirf is phone ke browser mein save hota hai, koi server nahi.</li>
+          <li>Tap-based phrases: 12 patient needs and 10 staff replies.</li>
+          <li>Choose English, Roman Urdu or Urdu — only one language is shown at a time.</li>
+          <li>This is <strong>not sign recognition</strong> — the camera is not used here.</li>
+          <li>The record is saved only in this phone's browser. There is no server.</li>
         </ul>
       </div>
       <div class="card dark">
-        <span class="badge">Asli sign recognition</span>
+        <span class="badge">Live sign recognition</span>
         <h3>Submitted SignCounter app</h3>
-        <p>Live sign-to-caption-and-voice hamari pehle se submitted app mein hai. Wo link judging ke dauran bilkul waisa hi rahega jaisa submit hua tha — ye hospital version us se alag, nayi copy hai.</p>
-        <a class="big-link" href="https://sweetpk74.github.io/signcounter-demo/" style="color:var(--teal)">Live SignCounter app kholo →</a><br>
-        <a class="big-link" href="https://youtu.be/Bfbr-pwUnCs" style="color:var(--amber)">Demo video (1:59) dekho →</a>
+        <p>Live sign-to-caption-and-voice is in our previously submitted app. That link will remain exactly as submitted during judging; this hospital version is a separate copy.</p>
+        <a class="big-link" href="https://sweetpk74.github.io/signcounter-demo/" style="color:var(--teal)">Open the live SignCounter app →</a><br>
+        <a class="big-link" href="https://youtu.be/Bfbr-pwUnCs" style="color:var(--amber)">Watch the demo video (1:59) →</a>
       </div>
       <div class="card">
-        <h3>Abhi ki hadd (limits)</h3>
+        <h3>Current limits</h3>
         <ul>
-          <li>Sign recognition abhi <strong>ASL</strong> mein hai, Pakistan Sign Language (PSL) abhi nahi.</li>
-          <li>Roadmap: PSL hospital jumlay behre community ki feedback ke saath, phir ek counter par asal pilot.</li>
-          <li>Ye ilaaj ya diagnosis nahi hai — sirf counter par baat cheet ki madad hai.</li>
+          <li>Sign recognition currently uses <strong>ASL</strong>, not Pakistan Sign Language (PSL) yet.</li>
+          <li>Roadmap: add PSL hospital phrases with feedback from the Deaf community, then pilot at one real counter.</li>
+          <li>This is not treatment or diagnosis — it only supports communication at the counter.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Staff ke liye zaroori</h3>
+        <h3>Important for staff</h3>
         <ul>
-          <li>Dawa ka naam, khuraak (dosage) aur tareekh — <strong>staff screen par confirm kare</strong> phir amal kare.</li>
-          <li>Emergency jumla sirf tawajjo dilata hai, asal emergency mein foran staff ko bulayein.</li>
-          <li>Mareez ki taraf dekh kar baat karein, screen dono ke samne rakhein.</li>
+          <li>Confirm the medicine name, dose and date <strong>on screen</strong> before acting.</li>
+          <li>The emergency phrase only draws attention. In a real emergency, call staff immediately.</li>
+          <li>Face the patient and keep the screen visible to both people.</li>
         </ul>
       </div>
     </div>
@@ -249,8 +249,8 @@ footer strong{color:#fff}
 </main>
 
 <footer>
-  <strong>SignCounter Hospital</strong> · LucidVine · HealthaCon 2027 ke liye alag hospital version<br>
-  Phrase demo hai, sign recognition nahi. Asli app aur video ke links upar diye hain.
+  <strong>SignCounter Hospital</strong> · LucidVine · A separate hospital version for HealthaCon 2027<br>
+  This is a phrase demo, not sign recognition. Links to the live app and video are above.
 </footer>
 
 <script>
@@ -258,34 +258,34 @@ footer strong{color:#fff}
 var PATIENT = [
   {tag:"OPD", en:"I need an OPD token, please.", roman:"Mujhe OPD token chahiye.", ur:"مجھے او پی ڈی ٹوکن چاہیے۔"},
   {tag:"Doctor", en:"I want to see a doctor.", roman:"Mujhe doctor ko dikhana hai.", ur:"مجھے ڈاکٹر کو دکھانا ہے۔"},
-  {tag:"Dard / Pain", en:"I have pain here.", roman:"Mujhe yahan dard hai.", ur:"مجھے یہاں درد ہے۔"},
-  {tag:"Bukhar / Fever", en:"I have a fever.", roman:"Mujhe bukhar hai.", ur:"مجھے بخار ہے۔"},
+  {tag:"Pain", en:"I have pain here.", roman:"Mujhe yahan dard hai.", ur:"مجھے یہاں درد ہے۔"},
+  {tag:"Fever", en:"I have a fever.", roman:"Mujhe bukhar hai.", ur:"مجھے بخار ہے۔"},
   {tag:"Pharmacy", en:"Where is the pharmacy? I need medicine.", roman:"Pharmacy kahan hai? Mujhe dawa chahiye.", ur:"فارمیسی کہاں ہے؟ مجھے دوا چاہیے۔"},
   {tag:"Lab test", en:"I need a lab test.", roman:"Mujhe lab test karwana hai.", ur:"مجھے لیب ٹیسٹ کروانا ہے۔"},
   {tag:"Emergency", en:"This is an emergency. Please help now.", roman:"Ye emergency hai. Abhi madad karein.", ur:"یہ ایمرجنسی ہے۔ ابھی مدد کریں۔", emergency:true},
   {tag:"Washroom", en:"Where is the washroom?", roman:"Washroom kahan hai?", ur:"واش روم کہاں ہے؟"},
   {tag:"Bill", en:"How much is the bill? Where do I pay?", roman:"Bill kitna hai? Kahan jama karun?", ur:"بل کتنا ہے؟ کہاں جمع کروں؟"},
   {tag:"Appointment", en:"I want an appointment.", roman:"Mujhe appointment chahiye.", ur:"مجھے اپائنٹمنٹ چاہیے۔"},
-  {tag:"Samajh nahi aaya", en:"I don't understand. Please write it or show me.", roman:"Mujhe samajh nahi aaya. Likh kar ya dikha kar batayein.", ur:"مجھے سمجھ نہیں آیا۔ لکھ کر یا دکھا کر بتائیں۔"},
-  {tag:"Main sun nahi sakta", en:"I am Deaf. Please face me and use this screen.", roman:"Mujhe sunai nahi deta. Meri taraf dekh kar is screen par batayein.", ur:"مجھے سنائی نہیں دیتا۔ میری طرف دیکھ کر اس اسکرین پر بتائیں۔"}
+  {tag:"I don't understand", en:"I don't understand. Please write it or show me.", roman:"Mujhe samajh nahi aaya. Likh kar ya dikha kar batayein.", ur:"مجھے سمجھ نہیں آیا۔ لکھ کر یا دکھا کر بتائیں۔"},
+  {tag:"I am Deaf", en:"I am Deaf. Please face me and use this screen.", roman:"Mujhe sunai nahi deta. Meri taraf dekh kar is screen par batayein.", ur:"مجھے سنائی نہیں دیتا۔ میری طرف دیکھ کر اس اسکرین پر بتائیں۔"}
 ];
 var STAFF = [
-  {tag:"Intezar", en:"Please wait. Your turn will come.", roman:"Thoda intezar karein. Aap ki baari aayegi.", ur:"تھوڑا انتظار کریں۔ آپ کی باری آئے گی۔"},
+  {tag:"Please wait", en:"Please wait. Your turn will come.", roman:"Thoda intezar karein. Aap ki baari aayegi.", ur:"تھوڑا انتظار کریں۔ آپ کی باری آئے گی۔"},
   {tag:"Doctor room", en:"Please go to the doctor's room.", roman:"Doctor ke kamre mein jayein.", ur:"ڈاکٹر کے کمرے میں جائیں۔"},
   {tag:"Pharmacy", en:"Please go to the pharmacy counter.", roman:"Pharmacy counter par jayein.", ur:"فارمیسی کاؤنٹر پر جائیں۔"},
   {tag:"Lab", en:"Please go to the lab for your test.", roman:"Test ke liye lab jayein.", ur:"ٹیسٹ کے لیے لیب جائیں۔"},
-  {tag:"Card dikhayein", en:"Please show your CNIC or hospital card.", roman:"Apna CNIC ya hospital card dikhayein.", ur:"اپنا شناختی کارڈ یا ہسپتال کارڈ دکھائیں۔"},
+  {tag:"Show card", en:"Please show your CNIC or hospital card.", roman:"Apna CNIC ya hospital card dikhayein.", ur:"اپنا شناختی کارڈ یا ہسپتال کارڈ دکھائیں۔"},
   {tag:"Bill counter", en:"Please pay at the billing counter.", roman:"Bill billing counter par jama karein.", ur:"بل بلنگ کاؤنٹر پر جمع کریں۔"},
-  {tag:"Doctor jald dekhenge", en:"The doctor will see you soon.", roman:"Doctor jald aap ko dekhenge.", ur:"ڈاکٹر جلد آپ کو دیکھیں گے۔"},
-  {tag:"Dobara aayein", en:"Please come again on the date written on your slip.", roman:"Parchi par likhi tareekh ko dobara aayein.", ur:"پرچی پر لکھی تاریخ کو دوبارہ آئیں۔"},
-  {tag:"Dawa confirm", en:"Please confirm the medicine name and dose on this screen.", roman:"Dawa ka naam aur khuraak is screen par confirm karein.", ur:"دوا کا نام اور خوراک اس اسکرین پر تصدیق کریں۔"},
-  {tag:"Madad aa rahi hai", en:"Help is coming. Please sit here.", roman:"Madad aa rahi hai. Yahan baith jayein.", ur:"مدد آ رہی ہے۔ یہاں بیٹھ جائیں۔"}
+  {tag:"Doctor soon", en:"The doctor will see you soon.", roman:"Doctor jald aap ko dekhenge.", ur:"ڈاکٹر جلد آپ کو دیکھیں گے۔"},
+  {tag:"Come again", en:"Please come again on the date written on your slip.", roman:"Parchi par likhi tareekh ko dobara aayein.", ur:"پرچی پر لکھی تاریخ کو دوبارہ آئیں۔"},
+  {tag:"Confirm medicine", en:"Please confirm the medicine name and dose on this screen.", roman:"Dawa ka naam aur khuraak is screen par confirm karein.", ur:"دوا کا نام اور خوراک اس اسکرین پر تصدیق کریں۔"},
+  {tag:"Help is coming", en:"Help is coming. Please sit here.", roman:"Madad aa rahi hai. Yahan baith jayein.", ur:"مدد آ رہی ہے۔ یہاں بیٹھ جائیں۔"}
 ];
 
 var LOG_KEY = "signcounter-hospital-transcript-v1";
 var SIZE_KEY = "signcounter-hospital-textsize-v1";
 var VOICE_KEY = "signcounter-hospital-voice-v1";
-var LANG_KEY = "signcounter-hospital-lang-v1-v2";
+var LANG_KEY = "signcounter-hospital-lang-v1-v3";
 var lang = "en";
 try { var savedLang = localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "roman" || savedLang === "ur") lang = savedLang; } catch(e) {}
 var PLACEHOLDER = {
@@ -295,7 +295,7 @@ var PLACEHOLDER = {
 };
 var VOICE_NOTE = {
   en: "Voice speaks the English sentence.",
-  roman: "Roman Urdu chuna hai to awaaz English jumla bolegi, taake saaf samajh aaye.",
+  roman: "Voice speaks the English sentence.",
   ur: "آواز اردو جملہ بولے گی، اگر فون میں اردو آواز موجود ہو۔"
 };
 var lastShown = null;
@@ -431,7 +431,7 @@ sizeBtn.addEventListener("click", function(){
 });
 document.getElementById("clearBtn").addEventListener("click", function(){
   if (!loadLog().length) return;
-  if (window.confirm("Guftagu ka record is phone se mita dein?")) {
+  if (window.confirm("Delete the conversation record from this phone?")) {
     saveLog([]);
     renderLog();
   }
