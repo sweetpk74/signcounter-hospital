@@ -161,8 +161,8 @@ footer strong{color:#fff}
     <div class="langbar" role="group" aria-label="Language / Zuban chuno">
       <div class="lang-label">Apni zuban chuno · Choose language</div>
       <div class="lang-row">
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
-        <button class="lang-btn" type="button" data-lang="roman" aria-pressed="true">Roman Urdu</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">English</button>
+        <button class="lang-btn" type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
         <button class="lang-btn" type="button" data-lang="ur" aria-pressed="false"><span class="urdu">اردو</span></button>
       </div>
       <p class="voice-note" id="voiceNote">Roman Urdu chuna hai to awaaz English jumla bolegi, taake saaf samajh aaye.</p>
@@ -285,8 +285,8 @@ var STAFF = [
 var LOG_KEY = "signcounter-hospital-transcript-v1";
 var SIZE_KEY = "signcounter-hospital-textsize-v1";
 var VOICE_KEY = "signcounter-hospital-voice-v1";
-var LANG_KEY = "signcounter-hospital-lang-v1";
-var lang = "roman";
+var LANG_KEY = "signcounter-hospital-lang-v1-v2";
+var lang = "en";
 try { var savedLang = localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "roman" || savedLang === "ur") lang = savedLang; } catch(e) {}
 var PLACEHOLDER = {
   en: "Tap a phrase below — the large caption will appear here.",
