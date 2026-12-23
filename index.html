@@ -364,11 +364,15 @@ function showPhrase(phrase, who){
   paintCaption(phrase, who);
   speak(phrase);
   var arr = loadLog();
-  var now = new Date();
-  var time = now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
-  arr.push({who:who, en:phrase.en, roman:phrase.roman, ur:phrase.ur, emergency:!!phrase.emergency, time:time});
-  saveLog(arr);
-  renderLog();
+  var last = arr[arr.length - 1];
+  // Re-tapping the same phrase speaks again, but does not add a duplicate record line.
+  if (!last || last.who !== who || last.en !== phrase.en) {
+    var now = new Date();
+    var time = now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    arr.push({who:who, en:phrase.en, roman:phrase.roman, ur:phrase.ur, emergency:!!phrase.emergency, time:time});
+    saveLog(arr);
+    renderLog();
+  }
   document.getElementById("caption").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function renderGrid(){
