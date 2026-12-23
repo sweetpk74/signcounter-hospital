@@ -129,6 +129,12 @@ h2{font-size:1.55rem;margin-bottom:6px}
 footer{background:var(--navy);color:var(--mist);padding:24px 20px;text-align:center;font-size:.92rem}
 footer strong{color:#fff}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.caption .main{font-size:calc(1.55rem * var(--caption-scale))}}
+.speaker-box{background:#fff;border:2px solid #d7e8e2;border-radius:18px;padding:16px;margin-top:16px}
+.speaker-box.patient-box{border-top:8px solid var(--teal)}
+.speaker-box.staff-box{border-top:8px solid var(--amber)}
+.speaker-box.token-box{border-top:8px solid var(--navy)}
+.speaker-box h3{margin:0 0 4px;font-size:1.25rem}
+.speaker-box .box-note{margin:0 0 12px;color:var(--grey);font-weight:600}
 </style>
 </head>
 <body>
@@ -184,16 +190,25 @@ footer strong{color:#fff}
       </div>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Who is speaking">
-      <button class="tab" id="tabPatient" role="tab" aria-selected="true" type="button">Patient<small>Patient needs</small></button>
-      <button class="tab" id="tabStaff" role="tab" aria-selected="false" type="button">Staff<small>Staff replies</small></button>
+    <div class="speaker-box patient-box" aria-label="Patient needs">
+      <h3>1. Patient</h3>
+      <p class="box-note">Patient needs — tap one.</p>
+      <div class="grid" id="patientGrid"></div>
     </div>
 
-    <div class="grid" id="phraseGrid"></div>
+    <div class="speaker-box staff-box" aria-label="Staff replies">
+      <h3>2. Staff</h3>
+      <p class="box-note">Staff replies — tap one.</p>
+      <div class="grid" id="staffGrid"></div>
+    </div>
 
-    <div class="token-row" id="tokenRow" hidden>
-      <input id="tokenInput" inputmode="numeric" autocomplete="off" placeholder="Enter token number, for example 42" aria-label="Token number">
-      <button id="tokenBtn" type="button">Show token on screen</button>
+    <div class="speaker-box token-box" aria-label="Token number">
+      <h3>3. Token number</h3>
+      <p class="box-note">Staff writes the token number here.</p>
+      <div class="token-row" id="tokenRow">
+        <input id="tokenInput" inputmode="numeric" autocomplete="off" placeholder="Enter token number, for example 42" aria-label="Token number">
+        <button id="tokenBtn" type="button">Show token on screen</button>
+      </div>
     </div>
   </section>
 
@@ -306,7 +321,8 @@ try { voiceOn = localStorage.getItem(VOICE_KEY) !== "off"; } catch(e) {}
 var sizes = [1, 1.25, 1.5], sizeLabels = ["A", "A+", "A++"], sizeIdx = 0;
 try { sizeIdx = Math.min(2, Math.max(0, parseInt(localStorage.getItem(SIZE_KEY) || "0", 10) || 0)); } catch(e) {}
 
-var grid = document.getElementById("phraseGrid");
+var patientGrid = document.getElementById("patientGrid");
+var staffGrid = document.getElementById("staffGrid");
 var capWho = document.getElementById("capWho");
 var capMain = document.getElementById("capMain");
 var capPlaceholder = document.getElementById("capPlaceholder");
@@ -386,8 +402,11 @@ function showPhrase(phrase, who){
   document.getElementById("caption").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function renderGrid(){
+  renderInto(patientGrid, PATIENT, "patient");
+  renderInto(staffGrid, STAFF, "staff");
+}
+function renderInto(grid, list, who){
   grid.innerHTML = "";
-  var list = mode === "patient" ? PATIENT : STAFF;
   list.forEach(function(phrase){
     var btn = document.createElement("button");
     btn.type = "button";
@@ -398,19 +417,10 @@ function renderGrid(){
     main.className = "p-main" + (lang === "ur" ? " urdu" : "");
     main.textContent = phrase[lang];
     btn.appendChild(tag); btn.appendChild(main);
-    btn.addEventListener("click", function(){ showPhrase(phrase, mode); });
+    btn.addEventListener("click", function(){ showPhrase(phrase, who); });
     grid.appendChild(btn);
   });
-  document.getElementById("tokenRow").hidden = mode !== "staff";
 }
-function setMode(next){
-  mode = next;
-  document.getElementById("tabPatient").setAttribute("aria-selected", mode === "patient" ? "true" : "false");
-  document.getElementById("tabStaff").setAttribute("aria-selected", mode === "staff" ? "true" : "false");
-  renderGrid();
-}
-document.getElementById("tabPatient").addEventListener("click", function(){ setMode("patient"); });
-document.getElementById("tabStaff").addEventListener("click", function(){ setMode("staff"); });
 
 document.getElementById("tokenBtn").addEventListener("click", function(){
   var input = document.getElementById("tokenInput");
