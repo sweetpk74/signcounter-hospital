@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignCounter Hospital — Deaf patient signs, hospital counter understands</title>
+<meta name="description" content="Hospital counter communication for Deaf patients: tap a need, staff read large captions in English, Roman Urdu and Urdu, and reply with one tap.">
+<style>
+:root{
+  --navy:#052436; --navy2:#083a52; --teal:#12c2a0; --teald:#0a8f78;
+  --amber:#ffc857; --mist:#c9e6e0; --ink:#0b2e3d; --light:#eef7f4; --grey:#4a636e;
+  --red:#e5484d; --card:#ffffff; --radius:18px;
+  --caption-scale:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.5}
+.urdu{font-family:"Noto Nastaliq Urdu","Urdu Typesetting",system-ui,serif;direction:rtl;line-height:2}
+a{color:var(--teald)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#fff;padding:28px 20px 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-110px;top:-110px;width:300px;height:300px;border:34px solid rgba(18,194,160,.28);border-radius:50%}
+.hero-inner{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:4px;background:var(--amber);border-radius:2px;margin-right:10px;vertical-align:middle}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.05;margin:14px 0 6px;font-weight:800;letter-spacing:-.01em}
+h1 .accent{color:var(--teal)}
+.job{font-size:clamp(1.15rem,4.6vw,1.6rem);color:var(--mist);font-weight:600;max-width:34ch}
+.job-urdu{color:var(--amber);font-size:1.15rem;margin-top:4px}
+.hero p.sub{color:var(--mist);max-width:62ch;margin:16px 0 22px;font-size:1rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;border:0;border-radius:999px;padding:15px 28px;font-weight:800;font-size:1.05rem;text-decoration:none}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-primary:active{background:var(--teald);color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(201,230,224,.55)}
+.hero-note{margin-top:16px;font-size:.9rem;color:var(--mist)}
+.hero-note strong{color:var(--amber)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(201,230,224,.25);border-radius:14px;padding:10px 16px;min-width:104px}
+.stat b{display:block;font-size:1.25rem;color:#fff}
+.stat span{font-size:.78rem;color:var(--mist);text-transform:uppercase;letter-spacing:.08em}
+
+/* ---------- Layout ---------- */
+main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+section{margin-bottom:30px}
+h2{font-size:1.55rem;margin-bottom:6px}
+.lede{color:var(--grey);max-width:66ch;margin-bottom:16px}
+
+/* ---------- Counter screen ---------- */
+.counter{background:var(--navy);border-radius:22px;padding:18px;color:#fff;box-shadow:0 14px 34px rgba(5,36,54,.25)}
+.counter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.counter-head .label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.ctl{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(201,230,224,.4);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.ctl[aria-pressed="true"]{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+.caption{background:#fff;color:var(--ink);border-radius:16px;padding:20px;min-height:168px;display:flex;flex-direction:column;justify-content:center}
+.caption .who{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--light);color:var(--teald);margin-bottom:10px}
+.caption .who.staff{color:#8a5a00;background:#fff3d6}
+.caption .who.emergency{color:#fff;background:var(--red)}
+.caption .en{font-size:calc(1.9rem * var(--caption-scale));font-weight:800;line-height:1.2}
+.caption .roman{font-size:calc(1.15rem * var(--caption-scale));color:var(--teald);font-weight:700;margin-top:8px}
+.caption .ur{font-size:calc(1.35rem * var(--caption-scale));color:var(--ink);margin-top:2px;text-align:right}
+.caption .placeholder{color:var(--grey);font-weight:600;font-size:1.1rem}
+
+/* ---------- Tabs + phrases ---------- */
+.tabs{display:flex;gap:8px;margin:18px 0 14px}
+.tab{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:13px 10px;font-weight:800;font-size:1rem}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.tab small{display:block;font-weight:600;font-size:.8rem;opacity:.75}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.phrase{text-align:left;background:var(--card);border:2px solid #d7e8e2;border-radius:var(--radius);padding:14px;min-height:104px;display:flex;flex-direction:column;gap:3px;transition:border-color .15s,transform .05s}
+.phrase:active{transform:scale(.98)}
+.phrase:hover{border-color:var(--teal)}
+.phrase .tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teald);background:var(--light);padding:3px 9px;border-radius:999px}
+.phrase .p-en{font-weight:800;font-size:1.02rem;line-height:1.3}
+.phrase .p-roman{color:var(--grey);font-size:.88rem;font-weight:600}
+.phrase .p-ur{font-size:1rem;text-align:right;margin-top:auto}
+.phrase.emergency{border-color:var(--red);background:#fff5f5}
+.phrase.emergency .tag{background:var(--red);color:#fff}
+.phrase.emergency .p-en{color:var(--red)}
+
+/* token row */
+.token-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.token-row input{flex:1;min-width:150px;font:inherit;font-size:1.2rem;font-weight:700;padding:13px 16px;border:2px solid #d7e8e2;border-radius:999px}
+.token-row button{background:var(--amber);color:var(--navy);border:0;border-radius:999px;padding:13px 24px;font-weight:800}
+
+/* ---------- Transcript ---------- */
+.transcript{background:#fff;border:2px solid #d7e8e2;border-radius:var(--radius);padding:16px}
+.transcript-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.transcript-head h3{font-size:1.05rem}
+.clear-btn{background:none;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:7px 16px;font-weight:800}
+.log{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto}
+.log li{border-left:5px solid var(--teal);background:var(--light);border-radius:0 12px 12px 0;padding:10px 14px}
+.log li.staff{border-left-color:var(--amber)}
+.log li.emergency{border-left-color:var(--red)}
+.log .meta{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.log .l-en{font-weight:700}
+.log .l-roman{color:var(--teald);font-weight:600;font-size:.92rem}
+.log-empty{color:var(--grey);font-weight:600}
+
+/* ---------- Honest / links ---------- */
+.cards{display:grid;gap:12px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:2px solid #d7e8e2;border-radius:var(--radius);padding:18px}
+.card.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card h3{margin-bottom:8px;font-size:1.1rem}
+.card p,.card li{color:var(--grey)}
+.card.dark p,.card.dark li{color:var(--mist)}
+.card ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.card .big-link{display:inline-block;margin-top:10px;font-weight:800}
+.badge{display:inline-block;background:#fff3d6;color:#8a5a00;font-weight:800;font-size:.78rem;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+footer{background:var(--navy);color:var(--mist);padding:24px 20px;text-align:center;font-size:.92rem}
+footer strong{color:#fff}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.caption .en{font-size:calc(1.55rem * var(--caption-scale))}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">HealthaCon 2027 · AI in Healthcare</div>
+    <h1>SignCounter <span class="accent">Hospital</span></h1>
+    <div class="job">Deaf patient signs, hospital counter understands.</div>
+    <div class="job-urdu urdu">بہرا مریض اشارہ کرے، ہسپتال کاؤنٹر سمجھ جائے۔</div>
+    <p class="sub">Reception, OPD aur pharmacy counter par behre mareez aur staff ke darmiyan baat — baray captions English, Roman Urdu aur Urdu mein, ek tap par staff ka jawab, aur poori guftagu screen par mehfooz.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#demo">Try demo — no signup</a>
+      <a class="btn btn-ghost" href="#honest">Sach kya hai, pehle parho</a>
+    </div>
+    <p class="hero-note"><strong>Honest label:</strong> ye page hospital <strong>phrase demo</strong> hai — tap karne se jumla banta hai, ye sign recognition nahi hai. Asli live sign recognition hamari submitted SignCounter app mein hai, link neeche diya hai.</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>Zubanein</span></div>
+      <div class="stat"><b>22</b><span>Hospital jumlay</span></div>
+      <div class="stat"><b>0</b><span>Signup / camera</span></div>
+      <div class="stat"><b>1 tap</b><span>Staff jawab</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="demo" aria-label="Counter demo">
+    <h2>Counter screen — demo</h2>
+    <p class="lede">Mareez apni zaroorat tap kare, jumla baray alfaaz mein screen par aaye aur awaaz mein bhi bole (agar phone par voice on ho). Phir staff apna jawab tap kare. Camera ya code ki zaroorat nahi.</p>
+
+    <div class="counter">
+      <div class="counter-head">
+        <span class="label">Counter screen</span>
+        <div class="controls">
+          <button class="ctl" id="voiceBtn" aria-pressed="true" type="button">Voice: On</button>
+          <button class="ctl" id="sizeBtn" type="button" aria-label="Caption text size">Text: A</button>
+        </div>
+      </div>
+      <div class="caption" id="caption" aria-live="polite">
+        <span class="who" id="capWho">Ready</span>
+        <div class="placeholder" id="capPlaceholder">Neeche se ek jumla tap karo — yahan bara caption aayega.<br><span class="urdu">نیچے سے ایک جملہ منتخب کریں۔</span></div>
+        <div class="en" id="capEn" hidden></div>
+        <div class="roman" id="capRoman" hidden></div>
+        <div class="ur urdu" id="capUr" hidden></div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Who is speaking">
+      <button class="tab" id="tabPatient" role="tab" aria-selected="true" type="button">Patient<small>Mareez ki zaroorat</small></button>
+      <button class="tab" id="tabStaff" role="tab" aria-selected="false" type="button">Staff<small>Counter ka jawab</small></button>
+    </div>
+
+    <div class="grid" id="phraseGrid"></div>
+
+    <div class="token-row" id="tokenRow" hidden>
+      <input id="tokenInput" inputmode="numeric" autocomplete="off" placeholder="Token number likho, masalan 42" aria-label="Token number">
+      <button id="tokenBtn" type="button">Token screen par dikhao</button>
+    </div>
+  </section>
+
+  <section aria-label="Transcript">
+    <div class="transcript">
+      <div class="transcript-head">
+        <h3>Guftagu ka record (is phone par save)</h3>
+        <button class="clear-btn" id="clearBtn" type="button">Clear</button>
+      </div>
+      <ul class="log" id="log"></ul>
+      <p class="log-empty" id="logEmpty">Abhi koi jumla nahi. Upar se tap karo, yahan record banta jayega — page refresh karne par bhi rahega.</p>
+    </div>
+  </section>
+
+  <section id="honest" aria-label="Honest labels">
+    <h2>Sach, saaf alfaaz mein</h2>
+    <p class="lede">Judge ho ya mareez, jo hai wahi likha hai. Kuch chhupaya nahi.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="badge">Is page par kya hai</span>
+        <h3>Hospital phrase demo</h3>
+        <ul>
+          <li>Tap-based jumlay: mareez ki 12 zarooratein, staff ke 10 jawab.</li>
+          <li>Har jumla English + Roman Urdu + Urdu script mein.</li>
+          <li>Ye <strong>sign recognition nahi hai</strong> — camera yahan istemal nahi hota.</li>
+          <li>Record sirf is phone ke browser mein save hota hai, koi server nahi.</li>
+        </ul>
+      </div>
+      <div class="card dark">
+        <span class="badge">Asli sign recognition</span>
+        <h3>Submitted SignCounter app</h3>
+        <p>Live sign-to-caption-and-voice hamari pehle se submitted app mein hai. Wo link judging ke dauran bilkul waisa hi rahega jaisa submit hua tha — ye hospital version us se alag, nayi copy hai.</p>
+        <a class="big-link" href="https://sweetpk74.github.io/signcounter-demo/" style="color:var(--teal)">Live SignCounter app kholo →</a><br>
+        <a class="big-link" href="https://youtu.be/Bfbr-pwUnCs" style="color:var(--amber)">Demo video (1:59) dekho →</a>
+      </div>
+      <div class="card">
+        <h3>Abhi ki hadd (limits)</h3>
+        <ul>
+          <li>Sign recognition abhi <strong>ASL</strong> mein hai, Pakistan Sign Language (PSL) abhi nahi.</li>
+          <li>Roadmap: PSL hospital jumlay behre community ki feedback ke saath, phir ek counter par asal pilot.</li>
+          <li>Ye ilaaj ya diagnosis nahi hai — sirf counter par baat cheet ki madad hai.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Staff ke liye zaroori</h3>
+        <ul>
+          <li>Dawa ka naam, khuraak (dosage) aur tareekh — <strong>staff screen par confirm kare</strong> phir amal kare.</li>
+          <li>Emergency jumla sirf tawajjo dilata hai, asal emergency mein foran staff ko bulayein.</li>
+          <li>Mareez ki taraf dekh kar baat karein, screen dono ke samne rakhein.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>SignCounter Hospital</strong> · LucidVine · HealthaCon 2027 ke liye alag hospital version<br>
+  Phrase demo hai, sign recognition nahi. Asli app aur video ke links upar diye hain.
+</footer>
+
+<script>
+"use strict";
+var PATIENT = [
+  {tag:"OPD", en:"I need an OPD token, please.", roman:"Mujhe OPD token chahiye.", ur:"مجھے او پی ڈی ٹوکن چاہیے۔"},
+  {tag:"Doctor", en:"I want to see a doctor.", roman:"Mujhe doctor ko dikhana hai.", ur:"مجھے ڈاکٹر کو دکھانا ہے۔"},
+  {tag:"Dard / Pain", en:"I have pain here.", roman:"Mujhe yahan dard hai.", ur:"مجھے یہاں درد ہے۔"},
+  {tag:"Bukhar / Fever", en:"I have a fever.", roman:"Mujhe bukhar hai.", ur:"مجھے بخار ہے۔"},
+  {tag:"Pharmacy", en:"Where is the pharmacy? I need medicine.", roman:"Pharmacy kahan hai? Mujhe dawa chahiye.", ur:"فارمیسی کہاں ہے؟ مجھے دوا چاہیے۔"},
+  {tag:"Lab test", en:"I need a lab test.", roman:"Mujhe lab test karwana hai.", ur:"مجھے لیب ٹیسٹ کروانا ہے۔"},
+  {tag:"Emergency", en:"This is an emergency. Please help now.", roman:"Ye emergency hai. Abhi madad karein.", ur:"یہ ایمرجنسی ہے۔ ابھی مدد کریں۔", emergency:true},
+  {tag:"Washroom", en:"Where is the washroom?", roman:"Washroom kahan hai?", ur:"واش روم کہاں ہے؟"},
+  {tag:"Bill", en:"How much is the bill? Where do I pay?", roman:"Bill kitna hai? Kahan jama karun?", ur:"بل کتنا ہے؟ کہاں جمع کروں؟"},
+  {tag:"Appointment", en:"I want an appointment.", roman:"Mujhe appointment chahiye.", ur:"مجھے اپائنٹمنٹ چاہیے۔"},
+  {tag:"Samajh nahi aaya", en:"I don't understand. Please write it or show me.", roman:"Mujhe samajh nahi aaya. Likh kar ya dikha kar batayein.", ur:"مجھے سمجھ نہیں آیا۔ لکھ کر یا دکھا کر بتائیں۔"},
+  {tag:"Main sun nahi sakta", en:"I am Deaf. Please face me and use this screen.", roman:"Mujhe sunai nahi deta. Meri taraf dekh kar is screen par batayein.", ur:"مجھے سنائی نہیں دیتا۔ میری طرف دیکھ کر اس اسکرین پر بتائیں۔"}
+];
+var STAFF = [
+  {tag:"Intezar", en:"Please wait. Your turn will come.", roman:"Thoda intezar karein. Aap ki baari aayegi.", ur:"تھوڑا انتظار کریں۔ آپ کی باری آئے گی۔"},
+  {tag:"Doctor room", en:"Please go to the doctor's room.", roman:"Doctor ke kamre mein jayein.", ur:"ڈاکٹر کے کمرے میں جائیں۔"},
+  {tag:"Pharmacy", en:"Please go to the pharmacy counter.", roman:"Pharmacy counter par jayein.", ur:"فارمیسی کاؤنٹر پر جائیں۔"},
+  {tag:"Lab", en:"Please go to the lab for your test.", roman:"Test ke liye lab jayein.", ur:"ٹیسٹ کے لیے لیب جائیں۔"},
+  {tag:"Card dikhayein", en:"Please show your CNIC or hospital card.", roman:"Apna CNIC ya hospital card dikhayein.", ur:"اپنا شناختی کارڈ یا ہسپتال کارڈ دکھائیں۔"},
+  {tag:"Bill counter", en:"Please pay at the billing counter.", roman:"Bill billing counter par jama karein.", ur:"بل بلنگ کاؤنٹر پر جمع کریں۔"},
+  {tag:"Doctor jald dekhenge", en:"The doctor will see you soon.", roman:"Doctor jald aap ko dekhenge.", ur:"ڈاکٹر جلد آپ کو دیکھیں گے۔"},
+  {tag:"Dobara aayein", en:"Please come again on the date written on your slip.", roman:"Parchi par likhi tareekh ko dobara aayein.", ur:"پرچی پر لکھی تاریخ کو دوبارہ آئیں۔"},
+  {tag:"Dawa confirm", en:"Please confirm the medicine name and dose on this screen.", roman:"Dawa ka naam aur khuraak is screen par confirm karein.", ur:"دوا کا نام اور خوراک اس اسکرین پر تصدیق کریں۔"},
+  {tag:"Madad aa rahi hai", en:"Help is coming. Please sit here.", roman:"Madad aa rahi hai. Yahan baith jayein.", ur:"مدد آ رہی ہے۔ یہاں بیٹھ جائیں۔"}
+];
+
+var LOG_KEY = "signcounter-hospital-transcript-v1";
+var SIZE_KEY = "signcounter-hospital-textsize-v1";
+var VOICE_KEY = "signcounter-hospital-voice-v1";
+var mode = "patient";
+var voiceOn = true;
+try { voiceOn = localStorage.getItem(VOICE_KEY) !== "off"; } catch(e) {}
+var sizes = [1, 1.25, 1.5], sizeLabels = ["A", "A+", "A++"], sizeIdx = 0;
+try { sizeIdx = Math.min(2, Math.max(0, parseInt(localStorage.getItem(SIZE_KEY) || "0", 10) || 0)); } catch(e) {}
+
+var grid = document.getElementById("phraseGrid");
+var capWho = document.getElementById("capWho");
+var capEn = document.getElementById("capEn");
+var capRoman = document.getElementById("capRoman");
+var capUr = document.getElementById("capUr");
+var capPlaceholder = document.getElementById("capPlaceholder");
+var logEl = document.getElementById("log");
+var logEmpty = document.getElementById("logEmpty");
+var voiceBtn = document.getElementById("voiceBtn");
+var sizeBtn = document.getElementById("sizeBtn");
+
+function loadLog(){
+  try { var raw = localStorage.getItem(LOG_KEY); var arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
+  catch(e){ return []; }
+}
+function saveLog(arr){
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(arr.slice(-60))); } catch(e) {}
+}
+function renderLog(){
+  var arr = loadLog();
+  logEl.innerHTML = "";
+  logEmpty.style.display = arr.length ? "none" : "block";
+  arr.forEach(function(item){
+    var li = document.createElement("li");
+    if (item.who === "staff") li.className = "staff";
+    if (item.emergency) li.className = "emergency";
+    var meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = (item.who === "staff" ? "Staff" : "Patient") + " · " + item.time;
+    var en = document.createElement("div"); en.className = "l-en"; en.textContent = item.en;
+    var roman = document.createElement("div"); roman.className = "l-roman"; roman.textContent = item.roman;
+    var ur = document.createElement("div"); ur.className = "urdu"; ur.textContent = item.ur;
+    li.appendChild(meta); li.appendChild(en); li.appendChild(roman); li.appendChild(ur);
+    logEl.appendChild(li);
+  });
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function speak(text){
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
+function showPhrase(phrase, who){
+  capPlaceholder.hidden = true;
+  capEn.hidden = false; capRoman.hidden = false; capUr.hidden = false;
+  capEn.textContent = phrase.en;
+  capRoman.textContent = phrase.roman;
+  capUr.textContent = phrase.ur;
+  capWho.textContent = phrase.emergency ? "Emergency — Patient" : (who === "staff" ? "Staff" : "Patient");
+  capWho.className = "who" + (phrase.emergency ? " emergency" : (who === "staff" ? " staff" : ""));
+  speak(phrase.en);
+  var arr = loadLog();
+  var now = new Date();
+  var time = now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  arr.push({who:who, en:phrase.en, roman:phrase.roman, ur:phrase.ur, emergency:!!phrase.emergency, time:time});
+  saveLog(arr);
+  renderLog();
+  document.getElementById("caption").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function renderGrid(){
+  grid.innerHTML = "";
+  var list = mode === "patient" ? PATIENT : STAFF;
+  list.forEach(function(phrase){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "phrase" + (phrase.emergency ? " emergency" : "");
+    btn.setAttribute("aria-label", phrase.en);
+    var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = phrase.tag;
+    var en = document.createElement("span"); en.className = "p-en"; en.textContent = phrase.en;
+    var roman = document.createElement("span"); roman.className = "p-roman"; roman.textContent = phrase.roman;
+    var ur = document.createElement("span"); ur.className = "p-ur urdu"; ur.textContent = phrase.ur;
+    btn.appendChild(tag); btn.appendChild(en); btn.appendChild(roman); btn.appendChild(ur);
+    btn.addEventListener("click", function(){ showPhrase(phrase, mode); });
+    grid.appendChild(btn);
+  });
+  document.getElementById("tokenRow").hidden = mode !== "staff";
+}
+function setMode(next){
+  mode = next;
+  document.getElementById("tabPatient").setAttribute("aria-selected", mode === "patient" ? "true" : "false");
+  document.getElementById("tabStaff").setAttribute("aria-selected", mode === "staff" ? "true" : "false");
+  renderGrid();
+}
+document.getElementById("tabPatient").addEventListener("click", function(){ setMode("patient"); });
+document.getElementById("tabStaff").addEventListener("click", function(){ setMode("staff"); });
+
+document.getElementById("tokenBtn").addEventListener("click", function(){
+  var input = document.getElementById("tokenInput");
+  var value = (input.value || "").trim().replace(/[^0-9A-Za-z-]/g, "").slice(0, 12);
+  if (!value) { input.focus(); return; }
+  showPhrase({
+    en: "Your token number is " + value + ". Please wait for your number.",
+    roman: "Aap ka token number " + value + " hai. Apne number ka intezar karein.",
+    ur: "آپ کا ٹوکن نمبر " + value + " ہے۔ اپنے نمبر کا انتظار کریں۔"
+  }, "staff");
+  input.value = "";
+});
+
+function applyVoice(){
+  voiceBtn.textContent = "Voice: " + (voiceOn ? "On" : "Off");
+  voiceBtn.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+  if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch(e) {} }
+}
+voiceBtn.addEventListener("click", function(){
+  voiceOn = !voiceOn;
+  try { localStorage.setItem(VOICE_KEY, voiceOn ? "on" : "off"); } catch(e) {}
+  applyVoice();
+});
+function applySize(){
+  document.documentElement.style.setProperty("--caption-scale", sizes[sizeIdx]);
+  sizeBtn.textContent = "Text: " + sizeLabels[sizeIdx];
+}
+sizeBtn.addEventListener("click", function(){
+  sizeIdx = (sizeIdx + 1) % sizes.length;
+  try { localStorage.setItem(SIZE_KEY, String(sizeIdx)); } catch(e) {}
+  applySize();
+});
+document.getElementById("clearBtn").addEventListener("click", function(){
+  if (!loadLog().length) return;
+  if (window.confirm("Guftagu ka record is phone se mita dein?")) {
+    saveLog([]);
+    renderLog();
+  }
+});
+
+applyVoice();
+applySize();
+renderGrid();
+renderLog();
+</script>
+</body>
+</html>
