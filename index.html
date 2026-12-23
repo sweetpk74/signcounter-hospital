@@ -50,7 +50,7 @@ h2{font-size:1.55rem;margin-bottom:6px}
 .lede{color:var(--grey);max-width:66ch;margin-bottom:16px}
 
 /* ---------- Counter screen ---------- */
-.counter{background:var(--navy);border-radius:22px;padding:18px;color:#fff;box-shadow:0 14px 34px rgba(5,36,54,.25)}
+.counter{background:var(--navy);border-radius:22px;padding:18px;color:#fff;box-shadow:0 14px 34px rgba(5,36,54,.25);position:sticky;top:8px;z-index:20;box-shadow:0 10px 28px rgba(8,47,56,.22)}
 .counter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .counter-head .label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
 .controls{display:flex;gap:8px;flex-wrap:wrap}
@@ -359,8 +359,7 @@ function renderLog(){
       lastShown = {phrase: phrase, who: item.who};
       paintCaption(phrase, item.who);
       speak(phrase);
-      document.getElementById("caption").scrollIntoView({behavior:"smooth", block:"nearest"});
-    });
+        });
     logEl.appendChild(li);
   });
   logEl.scrollTop = logEl.scrollHeight;
@@ -399,7 +398,6 @@ function showPhrase(phrase, who){
     saveLog(arr);
     renderLog();
   }
-  document.getElementById("caption").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function renderGrid(){
   renderInto(patientGrid, PATIENT, "patient");
